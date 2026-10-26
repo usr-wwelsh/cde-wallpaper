@@ -1,6 +1,16 @@
 use anyhow::{bail, Result};
 use std::process::{Command, Stdio};
 
+pub fn uses_wallpaper_daemon() -> bool {
+    uses_wallpaper_daemon_in(|k| std::env::var_os(k).is_some())
+}
+
+fn uses_wallpaper_daemon_in(is_set: impl Fn(&str) -> bool) -> bool {
+    ["HYPRLAND_INSTANCE_SIGNATURE", "SWAYSOCK"]
+        .iter()
+        .any(|k| is_set(k))
+}
+
 pub fn set_hyprland_wallpaper(path: &str) -> Result<()> {
     // Try awww/swww (common Hyprland wallpaper daemons)
     for daemon_name in &["awww", "swww"] {
@@ -58,4 +68,24 @@ fn is_available(cmd: &str) -> bool {
         .status()
         .map(|s| s.success())
         .unwrap_or(false)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn sway_session_uses_wallpaper_daemon() {
+        assert!(uses_wallpaper_daemon_in(|k| k == "SWAYSOCK"));
+    }
+
+    #[test]
+    fn hyprland_session_uses_wallpaper_daemon() {
+        assert!(uses_wallpaper_daemon_in(|k| k == "HYPRLAND_INSTANCE_SIGNATURE"));
+    }
+
+    #[test]
+    fn plain_session_does_not_use_wallpaper_daemon() {
+        assert!(!uses_wallpaper_daemon_in(|_| false));
+    }
 }

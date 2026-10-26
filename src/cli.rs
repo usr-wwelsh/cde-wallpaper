@@ -4,7 +4,7 @@ use std::process::Command;
 
 use cde_wallpaper::assets::DefaultWallpapers;
 use cde_wallpaper::config::Config;
-use cde_wallpaper::hyprland::set_hyprland_wallpaper;
+use cde_wallpaper::hyprland::{set_hyprland_wallpaper, uses_wallpaper_daemon};
 use cde_wallpaper::kde::set_kde_wallpaper;
 use cde_wallpaper::parser::{is_scale_file, parse_file, parse_str, WallpaperData};
 use cde_wallpaper::renderer::render;
@@ -104,7 +104,7 @@ fn apply(args: &[String]) -> Result<()> {
     }
     img.save(&tmp_path)?;
 
-    if std::env::var("HYPRLAND_INSTANCE_SIGNATURE").is_ok() {
+    if uses_wallpaper_daemon() {
         set_hyprland_wallpaper(&tmp_path)?;
     } else {
         set_kde_wallpaper(&tmp_path)?;
