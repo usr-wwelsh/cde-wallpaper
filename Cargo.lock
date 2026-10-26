@@ -228,7 +228,7 @@ dependencies = [
 
 [[package]]
 name = "cde-wallpaper"
-version = "0.1.0"
+version = "0.3.0"
 dependencies = [
  "anyhow",
  "gtk4",
