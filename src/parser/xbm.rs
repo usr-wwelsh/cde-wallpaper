@@ -107,8 +107,7 @@ mod tests {
 
     #[test]
     fn test_brickwall() {
-        let path = "/home/wwelsh/Documents/cdewallpapers/raw/BrickWall.bm";
-        let src = std::fs::read_to_string(path).expect("read BrickWall.bm");
+        let src = include_str!("../../assets/wallpapers/BrickWall.bm");
         let data = parse(&src).expect("parse BrickWall.bm");
         assert_eq!(data.width, 50, "BrickWall width");
         assert_eq!(data.height, 50, "BrickWall height");
@@ -118,8 +117,7 @@ mod tests {
 
     #[test]
     fn test_ankh() {
-        let path = "/home/wwelsh/Documents/cdewallpapers/raw/Ankh.bm";
-        let src = std::fs::read_to_string(path).expect("read Ankh.bm");
+        let src = include_str!("../../assets/wallpapers/Ankh.bm");
         let data = parse(&src).expect("parse Ankh.bm");
         assert_eq!(data.width, 261, "Ankh width");
         assert_eq!(data.height, 127, "Ankh height");

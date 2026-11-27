@@ -195,8 +195,7 @@ mod tests {
 
     #[test]
     fn test_concave() {
-        let path = "/home/wwelsh/Documents/cdewallpapers/raw/Concave.pm";
-        let src = std::fs::read_to_string(path).expect("read Concave.pm");
+        let src = include_str!("../../assets/wallpapers/Concave.pm");
         let data = parse(&src).expect("parse Concave.pm");
         assert_eq!(data.width, 8);
         assert_eq!(data.height, 1024);
@@ -206,8 +205,7 @@ mod tests {
 
     #[test]
     fn test_skydark_colors_not_all_black() {
-        let path = "/home/wwelsh/Documents/cdewallpapers/raw/SkyDark.pm";
-        let src = std::fs::read_to_string(path).expect("read SkyDark.pm");
+        let src = include_str!("../../assets/wallpapers/SkyDark.pm");
         let data = parse(&src).expect("parse SkyDark.pm");
         // Should have 4 distinct colors, none should be the default grey [128,128,128]
         let unique: std::collections::HashSet<[u8;3]> = data.colors.values().copied().collect();
@@ -219,8 +217,7 @@ mod tests {
 
     #[test]
     fn test_lattice() {
-        let path = "/home/wwelsh/Documents/cdewallpapers/raw/Lattice.pm";
-        let src = std::fs::read_to_string(path).expect("read Lattice.pm");
+        let src = include_str!("../../assets/wallpapers/Lattice.pm");
         let data = parse(&src).expect("parse Lattice.pm");
         assert!(data.width > 0);
         assert!(data.height > 0);

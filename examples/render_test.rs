@@ -3,7 +3,7 @@ use std::path::Path;
 fn main() -> anyhow::Result<()> {
     // BrickWall — XBM tiled
     {
-        let path = Path::new("/home/wwelsh/Documents/cdewallpapers/raw/BrickWall.bm");
+        let path = Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/assets/wallpapers/BrickWall.bm"));
         let data = cde_wallpaper::parser::parse_file(path)?;
         let fg = [43u8, 80, 115];
         let bg = [148u8, 148, 148];
@@ -12,9 +12,9 @@ fn main() -> anyhow::Result<()> {
         println!("Saved /tmp/brickwall_test.png");
     }
 
-    // Ankh from nscdeWallpapers — verify symbolic color remapping
+    // Concave — verify symbolic color remapping
     {
-        let path = Path::new("/home/wwelsh/Documents/nscdeWallpapers/Ankh.pm");
+        let path = Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/assets/wallpapers/Concave.pm"));
         let data = cde_wallpaper::parser::parse_file(path)?;
 
         // Render with grey bg (default-ish)
@@ -24,8 +24,8 @@ fn main() -> anyhow::Result<()> {
 
         let p_grey = img_grey.get_pixel(0, 0);
         let p_red  = img_red.get_pixel(0, 0);
-        println!("Ankh pixel(0,0) grey bg: {:?}", p_grey);
-        println!("Ankh pixel(0,0) red  bg: {:?}", p_red);
+        println!("Concave pixel(0,0) grey bg: {:?}", p_grey);
+        println!("Concave pixel(0,0) red  bg: {:?}", p_red);
 
         if p_grey != p_red {
             println!("SUCCESS: symbolic color remapping is working");
@@ -42,8 +42,8 @@ fn main() -> anyhow::Result<()> {
             }
         }
 
-        img_red.save("/tmp/ankh_red.png")?;
-        println!("Saved /tmp/ankh_red.png");
+        img_red.save("/tmp/concave_red.png")?;
+        println!("Saved /tmp/concave_red.png");
     }
 
     Ok(())
